@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הקליניקה שלכם - מרכז ריפוי והתפתחות אישית</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+    <header class="bg-blue-700 text-white shadow-lg py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold">הקליניקה שלכם - מרכז ריפוי והתפתחות אישית</h1>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li><a href="#" class="text-white hover:text-blue-200 transition duration-300">ראשי</a></li>
+                    <li><a href="#numerology" class="text-white hover:text-blue-200 transition duration-300">ייעוץ נומרולוגי</a></li>
+                    <li><a href="#human-design" class="text-white hover:text-blue-200 transition duration-300">אבחון Human Design</a></li>
+                    <li><a href="#sound-healing" class="text-white hover:text-blue-200 transition duration-300">טיפולי הילינג בסאונד תרפיה</a></li>
+                    <li><a href="#contact" class="text-white hover:text-blue-200 transition duration-300">צרו קשר</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <section id="hero" class="text-center py-16 bg-blue-600 text-white rounded-lg shadow-lg mb-8">
+            <h2 class="text-4xl font-bold mb-4">ברוכים הבאים לקליניקה שלנו</h2>
+            <p class="text-xl">מקום שבו נשמה וגוף נפגשים להרמוניה וריפוי.</p>
+            <a href="#booking" class="inline-block mt-6 bg-white text-blue-700 px-8 py-4 rounded-full text-xl font-bold hover:bg-blue-100 transition duration-300 transform hover:scale-105">קבעו פגישת ייעוץ</a>
+        </section>
+
+        <section id="services" class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                <img src="מספרים.png" alt="ייעוץ נומרולוגי" class="object-contain rounded-md mb-4">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">ייעוץ נומרולוגי</h3>
+                <p class="text-gray-700">גלו את סודות המספרים והשפעתם על חייכם. ייעוץ אישי ומעמיק שיעזור לכם להבין את דרככם.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                <img src="body.jpg" alt="אבחון Human Design" class="w-full h-48 object-cover rounded-md mb-4">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">אבחון Human Design</h3>
+                <p class="text-gray-700">מפה אישית המגלה את הייחודיות שלכם, את האנרגיה שלכם ואת הדרך הנכונה עבורכם לקבל החלטות.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                <img src="קערה טיבטית.jpg" alt="טיפולי הילינג בסאונד תרפיה" class="w-full h-48 object-cover rounded-md mb-4">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">טיפולי הילינג בסאונד תרפיה</h3>
+                <p class="text-gray-700">חוו ריפוי עמוק באמצעות צלילים מרפאים, המאזנים את הגוף והנפש ומחזירים את השלווה הפנימית.</p>
+            </div>
+        </section>
+
+        <section id="booking" class="bg-white p-8 rounded-lg shadow-md mb-8" x-data="{ service: '', name: '', email: '', date: '', time: '', message: '', bookings: JSON.parse(localStorage.getItem('bookings')) || [] }">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">קבעו פגישת ייעוץ</h2>
+            <form @submit.prevent="
+                if (service && name && email && date && time) {
+                    bookings.push({ service, name, email, date, time, message });
+                    localStorage.setItem('bookings', JSON.stringify(bookings));
+                    alert('הפגישה נקבעה בהצלחה!');
+                    service = ''; name = ''; email = ''; date = ''; time = ''; message = '';
+                } else {
+                    alert('אנא מלאו את כל השדות הנדרשים.');
+                }
+            ">
+                <div class="mb-4 text-right">
+                    <label for="service" class="block text-gray-700 text-sm font-bold mb-2">בחרו שירות:</label>
+                    <select x-model="service" id="service" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                        <option value="">בחר שירות</option>
+                        <option value="numerology">ייעוץ נומרולוגי</option>
+                        <option value="human-design">אבחון Human Design</option>
+                        <option value="sound-healing">טיפולי הילינג בסאונד תרפיה</option>
+                    </select>
+                </div>
+                <div class="mb-4 text-right">
+                    <label for="name" class="block text-gray-700 text-sm font-bold mb-2">שם מלא:</label>
+                    <input x-model="name" type="text" id="name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500 focus:ring-1 focus:ring-blue-500" placeholder="שם מלא">
+                </div>
+                <div class="mb-4 text-right">
+                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">אימייל:</label>
+                    <input x-model="email" type="email" id="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500 focus:ring-1 focus:ring-blue-500" placeholder="example@example.com">
+                </div>
+                <div class="mb-4 text-right">
+                    <label for="date" class="block text-gray-700 text-sm font-bold mb-2">תאריך:</label>
+                    <input x-model="date" type="date" id="date" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                </div>
+                <div class="mb-6 text-right">
+                    <label for="time" class="block text-gray-700 text-sm font-bold mb-2">שעה:</label>
+                    <input x-model="time" type="time" id="time" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                </div>
+                <div class="mb-6 text-right">
+                    <label for="message" class="block text-gray-700 text-sm font-bold mb-2">הודעה (אופציונלי):</label>
+                    <textarea x-model="message" id="message" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500 focus:ring-1 focus:ring-blue-500" rows="4" placeholder="הודעה נוספת"></textarea>
+                </div>
+                <div class="flex items-center justify-center">
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full focus:outline-none focus:shadow-outline transition duration-300 transform hover:scale-105">קבעו פגישה</button>
+                </div>
+            </form>
+
+            <div x-show="bookings.length > 0" class="mt-8 bg-blue-50 p-6 rounded-lg shadow-inner">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">הפגישות שנקבעו:</h3>
+                <ul class="list-none space-y-3">
+                    <template x-for="(booking, index) in bookings" :key="index">
+                        <li class="bg-white p-4 rounded-lg shadow flex justify-between items-center">
+                            <div class="text-gray-700">
+                                <span class="font-semibold" x-text="booking.service"></span>: <span x-text="booking.name"></span> (<span x-text="booking.email"></span>) ב- <span x-text="booking.date"></span> בשעה <span x-text="booking.time"></span>
+                            </div>
+                            <button @click="
+                                bookings.splice(index, 1);
+                                localStorage.setItem('bookings', JSON.stringify(bookings));
+                            " class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full text-sm transition duration-300">מחק</button>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-blue-700 text-white py-6 text-center shadow-lg">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2023 הקליניקה שלכם. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+</body>
+</html>
